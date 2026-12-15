@@ -145,7 +145,6 @@ import { registerMemoShareRoutes, registerPublicShareRoutes } from "./share-rout
 import { registerInternalShareRoutes } from "./internal-share-routes";
 import { registerPublicTableFormRoutes, registerTableFormRoutes } from "./table-form-routes";
 import { registerPublicPendingResourceRoutes } from "./pending-resource-routes";
-import { registerPublicResourceDownloadRoutes } from "./resource-download-routes";
 import {
   deleteStoredObjects,
   getActiveObjectStorageConfig,
@@ -323,7 +322,6 @@ registerPublicShareRoutes(app, { isDemoMode: (...args) => isDemoMode(...args) })
 registerPublicNotebookShareRoutes(app, { isDemoMode: (...args) => isDemoMode(...args) });
 registerPublicTableFormRoutes(app, { isDemoMode: (...args) => isDemoMode(...args) });
 registerPublicPendingResourceRoutes(app);
-registerPublicResourceDownloadRoutes(app);
 registerPublicPublishImageRoutes(app, { isDemoMode: (...args) => isDemoMode(...args) });
 
 registerAuthRoutes(app, {
@@ -1082,7 +1080,6 @@ const resetDemoData = async (
       db.prepare(`DELETE FROM memo_shares`),
       db.prepare(`DELETE FROM notebook_shares`),
       db.prepare(`DELETE FROM pending_resources`),
-      db.prepare(`DELETE FROM resource_download_tokens`),
       db.prepare(`DELETE FROM mobile_sync_changes`),
       db.prepare(`DELETE FROM memo_search_documents`),
       db.prepare(`DELETE FROM resources`),

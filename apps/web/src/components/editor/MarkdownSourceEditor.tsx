@@ -35,7 +35,6 @@ import { getAiSlashCommandStart } from "@/lib/editor-shortcuts";
 import { lightMarkdownHighlightStyles } from "@/lib/markdown-source-highlight";
 import { cn } from "@/lib/utils";
 import { editorFontLoadState } from "@/lib/editor-catalog-fonts";
-import { resolveMarkdownClipboardTablePaste } from "@/lib/markdown-text-paste";
 import { getResourceFilesFromDataTransfer } from "./editor-pane-helpers";
 
 type PendingPaste = { from: number; to: number; originalText: string };
@@ -300,28 +299,11 @@ export const MarkdownSourceEditor = forwardRef<MarkdownSourceEditorRef, Markdown
     }, [searchQuery, searchIndex, searchRegex]);
 
     const handlePasteCapture = useCallback((event: ReactClipboardEvent<HTMLDivElement>) => {
-      if (readOnly) return;
+      if (readOnly || !onPasteFiles) return;
+      const files = getResourceFilesFromDataTransfer(event.clipboardData);
+      if (!files.length) return;
       const view = cmRef.current?.view;
       if (!view) return;
-      const files = getResourceFilesFromDataTransfer(event.clipboardData);
-      const tablePaste = resolveMarkdownClipboardTablePaste(event.clipboardData, files);
-      if (tablePaste?.kind === "plain-text") return;
-      if (tablePaste?.kind === "markdown") {
-        event.preventDefault();
-        event.stopPropagation();
-        const selection = view.state.selection.main;
-        const prefix = selection.from > 0 && view.state.doc.sliceString(selection.from - 1, selection.from) !== "\n"
-          ? "\n"
-          : "";
-        const inserted = `${prefix}${tablePaste.markdown}`;
-        view.dispatch({
-          changes: { from: selection.from, to: selection.to, insert: inserted },
-          selection: { anchor: selection.from + inserted.length },
-          scrollIntoView: true,
-        });
-        return;
-      }
-      if (!onPasteFiles || !files.length) return;
       event.preventDefault();
       event.stopPropagation();
       const selection = view.state.selection.main;

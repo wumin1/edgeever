@@ -255,15 +255,10 @@ enum MemoPreviewDate {
         }
         if calendar.isDateInYesterday(date) {
             switch language ?? (isEnglish ? .english : .chinese) {
-            case .chinese: return "昨天"
-            case .traditionalChinese: return "昨天"
-            case .english: return "Yesterday"
             case .japanese: return "昨日"
             case .polish: return "Wczoraj"
-            case .russian: return "Вчера"
-            case .spanish: return "Ayer"
-            case .german: return "Gestern"
-            case .french: return "Hier"
+            case .english: return "Yesterday"
+            case .chinese: return "昨天"
             }
         }
         let f = DateFormatter()

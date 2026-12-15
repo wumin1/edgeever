@@ -50,12 +50,6 @@ export * from "./diagram-canvas";
 export * from "./infographic";
 export * from "./infographic-syntax";
 export * from "./table";
-export {
-  extractClipboardTable,
-  parseHtmlTable,
-  promoteFirstRowTableHeader,
-  type ClipboardTableExtraction,
-} from "./markdown-table";
 export * from "./diagram-palette";
 export * from "./diagram-flowchart-style";
 export * from "./diagram-architecture-style";
@@ -98,5 +92,4 @@ export * from "./publish-image";
 export * from "./table-sync";
 export * from "./client-id";
 export * from "./template-title";
-export * from "./tool-visual-output";
 export * from "./connectors";

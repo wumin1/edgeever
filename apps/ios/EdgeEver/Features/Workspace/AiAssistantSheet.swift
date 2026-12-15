@@ -569,10 +569,10 @@ struct AiAssistantSheet: View {
 
     private var defaultTargetLanguage: AssistantTargetLanguage {
         switch env.preferences.uiLanguage {
-        case .chinese, .traditionalChinese: return .english
+        case .chinese: return .english
         case .japanese: return .japanese
+        case .polish: return .english
         case .english: return .simplifiedChinese
-        case .polish, .russian, .spanish, .german, .french: return .english
         }
     }
 
